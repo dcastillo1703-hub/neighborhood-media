@@ -76,7 +76,8 @@ export function useApprovalsApi(clientId: string) {
       });
 
       if (!response.ok) {
-        throw new Error("Failed to review approval.");
+        const failure = (await response.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(failure?.error ?? "Failed to review approval.");
       }
 
       const payload = (await response.json()) as {
@@ -93,7 +94,7 @@ export function useApprovalsApi(clientId: string) {
       return payload;
     },
     prependApproval(approval: ApprovalRequest) {
-      setApprovals((current) => [approval, ...current]);
+      setApprovals((current) => [approval, ...current.filter((item) => item.id !== approval.id)]);
     },
     async deleteApproval(approvalId: string) {
       const response = await fetch(

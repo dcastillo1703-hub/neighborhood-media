@@ -232,7 +232,7 @@ function resolveWorkflowStage(post: Post, approval?: ApprovalRequest): ContentWo
   }
 
   if (executionState === "In Review") {
-    return "review";
+    return approval?.status === "Changes Requested" ? "planning" : "review";
   }
 
   return "planning";
@@ -266,7 +266,7 @@ function buildWorkflowItem(
       nextStepLabel = "Finish the assets";
       nextStepDetail = "Design or assets still need to be ready before review can happen cleanly.";
       actionLabel = "Mark assets ready";
-    } else if (post.approvalState === "Changes Requested") {
+    } else if (approvalLabel === "Changes Requested") {
       nextStepLabel = "Resend for review";
       nextStepDetail = "Requested edits are holding this item out of scheduling.";
       actionLabel = "Send to review";
@@ -475,6 +475,7 @@ export default function ContentPage() {
       new Map(
         approvals
           .filter((item) => item.entityType === "post")
+          .reverse()
           .map((item) => [item.entityId, item])
       ),
     [approvals]
@@ -637,7 +638,7 @@ export default function ContentPage() {
           approvalState: "Pending"
         });
 
-        if (payload.approval && !approvalsByPostId.has(payload.approval.entityId)) {
+        if (payload.approval) {
           prependApproval(payload.approval);
         }
 
@@ -649,7 +650,7 @@ export default function ContentPage() {
         setActioningPostId(null);
       }
     },
-    [approvalsByPostId, prependApproval, updatePost]
+    [prependApproval, updatePost]
   );
 
   const handleMarkAssetsReady = useCallback(

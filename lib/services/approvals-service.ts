@@ -133,7 +133,7 @@ export async function getApprovalForPost(clientId: string, postId: string) {
   );
 }
 
-export async function requestPostApproval(post: Post) {
+export async function requestPostApproval(post: Post, resubmit = false) {
   const needsApproval = post.approvalState === "Pending" || post.status === "Scheduled";
 
   if (!needsApproval) {
@@ -141,13 +141,13 @@ export async function requestPostApproval(post: Post) {
   }
 
   const existing = await getApprovalForPost(post.clientId, post.id);
-  if (existing) {
+  if (existing && !(resubmit && existing.status === "Changes Requested")) {
     return { approval: existing, event: null };
   }
 
   const workspaceId = await getWorkspaceId(post.clientId);
   const approval: ApprovalRequest = {
-    id: `apr-${Date.now()}`,
+    id: `apr-${crypto.randomUUID()}`,
     workspaceId,
     clientId: post.clientId,
     entityType: "post",

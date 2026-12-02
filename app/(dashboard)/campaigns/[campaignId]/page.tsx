@@ -565,7 +565,7 @@ export default function CampaignDetailPage() {
     [jobs, linkedPostIds]
   );
   const postApprovalMap = useMemo(
-    () => new Map(campaignApprovals.map((approval) => [approval.entityId, approval])),
+    () => new Map([...campaignApprovals].reverse().map((approval) => [approval.entityId, approval])),
     [campaignApprovals]
   );
   const postPublishJobMap = useMemo(

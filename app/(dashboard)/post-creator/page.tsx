@@ -76,6 +76,7 @@ export default function PostCreatorPage() {
       new Map(
         approvals
           .filter((approval) => approval.entityType === "post")
+          .reverse()
           .map((approval) => [approval.entityId, approval])
       ),
     [approvals]

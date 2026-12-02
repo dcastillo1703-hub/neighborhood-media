@@ -298,7 +298,7 @@ export async function updatePost(
       detail: `${nextPost.platform} post updated for ${clientName}.`,
       createdAt: new Date().toISOString()
     });
-    const approvalPayload = await requestPostApproval(nextPost);
+    const approvalPayload = await requestPostApproval(nextPost, updates.approvalState === "Pending");
 
     return {
       post: mapPostRow(
@@ -334,7 +334,7 @@ export async function updatePost(
   return {
     post,
     event,
-    approval: (await requestPostApproval(post))?.approval ?? null
+    approval: (await requestPostApproval(post, updates.approvalState === "Pending"))?.approval ?? null
   };
 }
 
