@@ -11,7 +11,7 @@ import { EmptyState } from "@/components/dashboard/empty-state";
 import { ListCard } from "@/components/dashboard/list-card";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -267,9 +267,7 @@ export default function CampaignsPage() {
     <div className="space-y-6">
       <PageHeader
         className="hidden sm:flex"
-        eyebrow="Campaign management"
         title="Campaigns"
-        description="Create a simple campaign shell first, then run content, approvals, calendar, and performance from inside that campaign."
         actions={
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link className={buttonVariants({ variant: "outline", size: "sm" })} href="/calendar">
@@ -404,8 +402,7 @@ export default function CampaignsPage() {
           <Card id="new-campaign" className="max-h-[calc(100vh-2rem)] w-full max-w-3xl overflow-y-auto rounded-[1.25rem] p-4 sm:max-h-none sm:rounded-[1.5rem] sm:p-6">
             <CardHeader className="px-0 pt-0 sm:px-0">
               <div>
-                <CardDescription>New Campaign</CardDescription>
-                <CardTitle className="mt-3">Create a campaign shell</CardTitle>
+                <CardTitle className="mt-3">New campaign</CardTitle>
                 <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
                   Name the campaign, choose the work style, and open the workspace. Add content after that.
                 </p>
@@ -590,8 +587,7 @@ export default function CampaignsPage() {
       <Card id="campaign-overview" className="hidden overflow-hidden p-0 sm:block">
         <CardHeader className="items-center border-b border-border/70 px-5 py-4">
           <div>
-            <CardDescription>Campaigns</CardDescription>
-            <CardTitle className="mt-2">Project list</CardTitle>
+            <CardTitle className="mt-2">Campaign list</CardTitle>
           </div>
           <p className="text-sm text-muted-foreground">{number(campaigns.length)} total</p>
         </CardHeader>
@@ -685,7 +681,7 @@ export default function CampaignsPage() {
           ) : (
             <EmptyState
               title="No campaigns yet"
-              description="Create a campaign shell first. Then open it to plan content, approvals, calendar timing, and performance."
+              description="Create your first campaign."
               action={
                 <Button onClick={() => setCreateOpen(true)}>
                   <Plus className="mr-2 h-4 w-4" />
