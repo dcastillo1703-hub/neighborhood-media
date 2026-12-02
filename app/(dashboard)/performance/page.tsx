@@ -449,23 +449,13 @@ export default function PerformancePage() {
 
   return (
     <div className="space-y-8">
-      <PageHeader
-        eyebrow="Performance"
-        title="Understand what changed, what likely caused it, and what to do next"
-        description="This page turns Toast, campaign activity, Google Analytics, and Meta into one performance story you can use internally or in a client conversation."
-      />
+      <PageHeader title="Performance" />
 
       <Card className="overflow-hidden border-border/70 bg-card/95">
         <div className="border-b border-border/70 px-5 py-5 sm:px-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="text-[0.68rem] uppercase tracking-[0.18em] text-muted-foreground">Client summary</p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-foreground">
-                The simplest version of what changed and why it matters
-              </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-                This is the presentation layer for a live client conversation: clear outcome, clearest driver, estimated value, and next move.
-              </p>
+              <h2 className="text-xl font-semibold">Results at a glance</h2>
             </div>
             <span className={["inline-flex w-fit rounded-full border px-3 py-1.5 text-sm font-medium", attributionConfidence.tone].join(" ")}>
               Confidence: {attributionConfidence.label}
@@ -475,19 +465,19 @@ export default function PerformancePage() {
 
         <div className="grid gap-4 px-5 py-5 sm:px-6 xl:grid-cols-2">
           <div className="rounded-[1.2rem] border border-border/70 bg-background/60 p-4">
-            <p className="text-[0.68rem] uppercase tracking-[0.16em] text-muted-foreground">1. Headline result</p>
+            <p className="text-[0.68rem] uppercase tracking-[0.16em] text-muted-foreground">Headline result</p>
             <p className="mt-2 text-xl font-semibold text-foreground">{clientHeadline}</p>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{clientHeadlineDetail}</p>
           </div>
 
           <div className="rounded-[1.2rem] border border-border/70 bg-background/60 p-4">
-            <p className="text-[0.68rem] uppercase tracking-[0.16em] text-muted-foreground">2. What moved</p>
+            <p className="text-[0.68rem] uppercase tracking-[0.16em] text-muted-foreground">What moved</p>
             <p className="mt-2 text-xl font-semibold text-foreground">{clientMovementTitle}</p>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{clientMovementDetail}</p>
           </div>
 
           <div className="rounded-[1.2rem] border border-border/70 bg-background/60 p-4">
-            <p className="text-[0.68rem] uppercase tracking-[0.16em] text-muted-foreground">3. What drove it</p>
+            <p className="text-[0.68rem] uppercase tracking-[0.16em] text-muted-foreground">What drove it</p>
             <p className="mt-2 text-xl font-semibold text-foreground">{clientDriverTitle}</p>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{clientDriverDetail}</p>
             {topCampaign ? (
@@ -530,6 +520,7 @@ export default function PerformancePage() {
         </div>
       </Card>
 
+      <details className="rounded-xl border border-border/60 p-4"><summary className="cursor-pointer font-medium">Performance breakdown</summary>
       <Card className="p-5 sm:p-6">
         <div className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr] xl:items-start">
           <div>
@@ -592,13 +583,14 @@ export default function PerformancePage() {
           </div>
         </div>
       </Card>
+      </details>
 
       <div className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
         <Card id="contribution">
           <CardHeader>
             <div>
               <CardDescription>Contribution</CardDescription>
-              <CardTitle className="mt-3">What our efforts likely contributed</CardTitle>
+              <CardTitle className="mt-3">Estimated contribution</CardTitle>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
                 This is the directional read of what campaign activity and tracked channels likely added to the business.
               </p>
@@ -750,7 +742,7 @@ export default function PerformancePage() {
           <CardHeader>
             <div>
               <CardDescription>Assumptions</CardDescription>
-              <CardTitle className="mt-3">Adjust the numbers driving this read</CardTitle>
+              <CardTitle className="mt-3">Planning assumptions</CardTitle>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
                 These inputs update the interpretation on this page only, so you can pressure-test the story without changing account defaults.
               </p>
@@ -845,7 +837,7 @@ export default function PerformancePage() {
           <CardHeader>
             <div>
               <CardDescription>Comparison</CardDescription>
-              <CardTitle className="mt-3">How current performance compares to baseline</CardTitle>
+              <CardTitle className="mt-3">Baseline comparison</CardTitle>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
                 This is the cleanest current comparison between recent business performance, prior period baseline, and the local assumptions above.
               </p>
@@ -894,7 +886,7 @@ export default function PerformancePage() {
           <CardHeader>
             <div>
               <CardDescription>Decision</CardDescription>
-              <CardTitle className="mt-3">What we should do next</CardTitle>
+              <CardTitle className="mt-3">Next action</CardTitle>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
                 This takes the business read, campaign proof, and measurement quality and turns it into the next move.
               </p>
@@ -931,7 +923,7 @@ export default function PerformancePage() {
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div>
                 <CardDescription>Evidence</CardDescription>
-                <CardTitle className="mt-3">Traffic and platform signals behind the story</CardTitle>
+                <CardTitle className="mt-3">Traffic and engagement</CardTitle>
                 <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
                   These signals do not replace Toast, but they make the contribution story more credible in internal review and client conversations.
                 </p>
@@ -1016,7 +1008,7 @@ export default function PerformancePage() {
           <CardHeader>
             <div>
               <CardDescription>Campaign proof</CardDescription>
-              <CardTitle className="mt-3">Which work is easiest to explain to the client</CardTitle>
+              <CardTitle className="mt-3">Campaign results</CardTitle>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
                 This is the simplest answer to “what did you actually do, what changed, and what is that worth?”
               </p>
