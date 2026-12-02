@@ -13,7 +13,7 @@ function PageHeaderComponent({
 }: {
   eyebrow?: string;
   title: string;
-  description: string;
+  description?: string;
   actions?: ReactNode;
   className?: string;
 }) {
@@ -32,9 +32,9 @@ function PageHeaderComponent({
         <h1 className="mt-3 max-w-4xl font-display text-[1.92rem] leading-[0.98] tracking-[-0.04em] text-foreground sm:text-[2.65rem] lg:mt-4 lg:text-[4.2rem]">
           {title}
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-[0.96rem] sm:leading-7">
+        {description && <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-[0.96rem] sm:leading-7">
           {description}
-        </p>
+        </p>}
       </div>
       {actions ? <div className="shrink-0">{actions}</div> : null}
     </motion.div>
