@@ -6,7 +6,7 @@ import { EmptyState } from "@/components/dashboard/empty-state";
 import { ListCard } from "@/components/dashboard/list-card";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Button } from "@/components/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { DatePill } from "@/components/ui/date-pill";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -139,16 +139,13 @@ export default function PostCreatorPage() {
   return (
     <div className="space-y-10">
       <PageHeader
-        eyebrow="Post creator"
         title="Post creator"
-        description="Create draft and scheduled content linked to planner items, campaigns, and assets."
       />
       <div className="grid gap-6 xl:grid-cols-[0.85fr_1.15fr]">
         <Card>
           <CardHeader>
             <div>
-              <CardDescription>Post Creator</CardDescription>
-              <CardTitle className="mt-3">Drafts and scheduled posts</CardTitle>
+              <CardTitle className="mt-3">Create a post</CardTitle>
             </div>
           </CardHeader>
           <div className="grid gap-4">
@@ -267,8 +264,7 @@ export default function PostCreatorPage() {
         <Card>
           <CardHeader>
             <div>
-              <CardDescription>Scheduled Content View</CardDescription>
-              <CardTitle className="mt-3">What {activeClient.name} has queued</CardTitle>
+              <CardTitle className="mt-3">Scheduled posts</CardTitle>
             </div>
           </CardHeader>
           <div className="space-y-3">
@@ -320,8 +316,7 @@ export default function PostCreatorPage() {
       <Card>
         <CardHeader>
           <div>
-            <CardDescription>Publisher Queue</CardDescription>
-            <CardTitle className="mt-3">Scheduled social publishing</CardTitle>
+            <CardTitle className="mt-3">Publishing queue</CardTitle>
           </div>
         </CardHeader>
         {!publishingReady ? (
@@ -390,8 +385,7 @@ export default function PostCreatorPage() {
       <Card>
         <CardHeader>
           <div>
-            <CardDescription>Approval queue</CardDescription>
-            <CardTitle className="mt-3">Scheduled content waiting for sign-off</CardTitle>
+            <CardTitle className="mt-3">Awaiting approval</CardTitle>
           </div>
         </CardHeader>
         {!approvalsReady ? (
