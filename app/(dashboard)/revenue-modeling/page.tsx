@@ -62,17 +62,13 @@ export default function RevenueModelingPage() {
 
   return (
     <div className="space-y-10">
-      <PageHeader
-        eyebrow="Revenue modeling"
-        title="Map the growth goal to the actual week"
-        description={`Model ${activeClient.name}'s dining volume, pressure-test growth scenarios, and show how the target affects Monday through Sunday based on the real shape of the business instead of a flat nightly average.`}
-      />
+      <PageHeader title="Reporting" description="Choose a growth target to estimate additional covers for each day." />
       <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
         <Card>
           <CardHeader>
             <div>
               <CardDescription>Revenue Inputs</CardDescription>
-              <CardTitle className="mt-3">Set the business assumptions</CardTitle>
+              <CardTitle className="mt-3">Cover growth calculator</CardTitle>
             </div>
           </CardHeader>
           <div className="grid gap-5">
@@ -121,7 +117,7 @@ export default function RevenueModelingPage() {
                 <span className="text-sm text-primary">{form.growthTarget}%</span>
               </div>
               <input
-                className="w-full accent-[#b89a5a]"
+                aria-label="Cover growth target" className="w-full accent-[#176333]"
                 max={100}
                 min={0}
                 onChange={(event) => updateField("growthTarget", event.target.value)}
@@ -220,7 +216,7 @@ export default function RevenueModelingPage() {
               <CardTitle className="mt-3">Current week vs target week by day</CardTitle>
             </div>
             <p className="text-sm text-muted-foreground">
-              Built from Meama&apos;s Toast daily mix from October 2025 through March 2026, so the weekly target lands where the business actually performs instead of using the old reservation-only baseline.
+              Daily estimates use Meama’s October 2025–March 2026 weekday mix. For other restaurants, use these as planning estimates.
             </p>
           </CardHeader>
           <ChartShell>
@@ -260,7 +256,7 @@ export default function RevenueModelingPage() {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-medium text-foreground">+{number(day.addedCovers, 1)}</p>
+                  <p className="font-medium text-foreground">+{number(day.addedCovers, 1)} covers</p>
                   <p className="text-xs text-muted-foreground">{currency(day.projectedRevenue)}</p>
                 </div>
               </div>
