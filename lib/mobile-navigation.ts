@@ -22,7 +22,6 @@ export const maxMobileNavItems = 5;
 
 export const defaultMobileNavItemKeys: MobileNavItemKey[] = [
   "home",
-  "content",
   "approvals",
   "campaigns",
   "settings"
@@ -34,12 +33,6 @@ export const mobileNavOptions: MobileNavOption[] = [
     href: "/",
     label: "Home",
     description: "Client home and overview"
-  },
-  {
-    key: "content",
-    href: "/content",
-    label: "My tasks",
-    description: "Scheduled content and project-linked work"
   },
   {
     key: "approvals",
