@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/dashboard/page-header";
 import { StatGrid } from "@/components/dashboard/stat-grid";
 import { MetricCard } from "@/components/metric-card";
 import { Button } from "@/components/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { DatePill } from "@/components/ui/date-pill";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -110,9 +110,7 @@ export default function OperationsPage() {
   return (
     <div className="space-y-10">
       <PageHeader
-        eyebrow="Operations"
         title="Operations"
-        description="Manage tasks, assignees, and activity across the workspace."
       />
 
       <StatGrid>
@@ -127,8 +125,7 @@ export default function OperationsPage() {
         <Card id="new-task">
           <CardHeader>
             <div>
-              <CardDescription>New Operational Task</CardDescription>
-              <CardTitle className="mt-3">Create work with ownership</CardTitle>
+              <CardTitle className="mt-3">New task</CardTitle>
             </div>
           </CardHeader>
           <div className="grid gap-4">
@@ -207,8 +204,7 @@ export default function OperationsPage() {
         <Card id="task-board">
           <CardHeader>
             <div>
-              <CardDescription>Task Board</CardDescription>
-              <CardTitle className="mt-3">Operational status by lane</CardTitle>
+              <CardTitle className="mt-3">Task board</CardTitle>
             </div>
           </CardHeader>
           <div className="grid gap-4 xl:grid-cols-4">
@@ -261,8 +257,7 @@ export default function OperationsPage() {
       <Card id="approval-queue">
         <CardHeader>
           <div>
-            <CardDescription>Approvals</CardDescription>
-            <CardTitle className="mt-3">Content review queue</CardTitle>
+            <CardTitle className="mt-3">Approvals</CardTitle>
           </div>
         </CardHeader>
         <div className="space-y-3">
@@ -326,8 +321,7 @@ export default function OperationsPage() {
       <Card id="activity-log">
         <CardHeader>
           <div>
-            <CardDescription>Workspace Activity</CardDescription>
-            <CardTitle className="mt-3">Latest operating events</CardTitle>
+            <CardTitle className="mt-3">Recent activity</CardTitle>
           </div>
         </CardHeader>
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
