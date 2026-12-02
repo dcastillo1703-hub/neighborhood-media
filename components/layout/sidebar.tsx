@@ -26,6 +26,7 @@ export const navigation: Array<{
   { href: "/campaigns", label: "Campaigns", icon: Target },
   { href: "/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/approvals", label: "Approvals", icon: CheckSquare },
+  { href: "/revenue-modeling", label: "Reporting", icon: BarChart3 },
   { href: "/performance", label: "Performance", icon: TrendingUp },
   { href: "/web-analytics", label: "Web Analytics", icon: BarChart3 },
   { href: "/settings", label: "Settings", icon: ShieldCheck }
