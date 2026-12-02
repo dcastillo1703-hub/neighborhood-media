@@ -31,6 +31,7 @@ const mobileNavIcons = {
   approvals: Bell,
   campaigns: Briefcase,
   calendar: CalendarDays,
+  reporting: BarChart3,
   performance: LineChart,
   "web-analytics": BarChart3,
   operations: ListChecks,
