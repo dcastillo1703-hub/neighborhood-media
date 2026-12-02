@@ -1,3 +1,6 @@
+"use client";
+
+import { useActiveClient } from "@/lib/client-context";
 import { ReactNode } from "react";
 
 import { MobileNav } from "@/components/layout/mobile-nav";
@@ -6,6 +9,7 @@ import { Sidebar } from "@/components/layout/sidebar";
 import { Topbar } from "@/components/layout/topbar";
 
 export function DashboardShell({ children }: { children: ReactNode }) {
+  const { setActiveClientId } = useActiveClient();
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <div className="absolute inset-0 -z-10 bg-olive-glow opacity-70" />
@@ -16,6 +20,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           <div className="hidden lg:block">
             <Topbar />
           </div>
+          <button type="button" className="my-2 text-sm underline" onClick={() => setActiveClientId("")}>Restaurants</button>
           <MobileTopMenu />
           <MobileNav />
           <div className="pb-12">{children}</div>
