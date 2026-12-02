@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { EmptyState } from "@/components/dashboard/empty-state";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { buttonVariants } from "@/components/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { DatePill } from "@/components/ui/date-pill";
 import { useActiveClient } from "@/lib/client-context";
 import { useCampaigns } from "@/lib/repositories/use-campaigns";
@@ -160,9 +160,7 @@ export default function CampaignCalendarPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Calendar"
         title="Campaign calendar"
-        description="See every campaign on the calendar so timing, overlap, and launch windows are obvious at a glance."
         actions={
           <Link className={buttonVariants({ variant: "outline" })} href="/campaigns">
             Back to campaigns
@@ -180,8 +178,7 @@ export default function CampaignCalendarPage() {
       <Card className="p-0">
         <CardHeader className="border-b border-border/70 px-4 py-4 sm:px-5">
           <div>
-            <CardDescription>Next Up</CardDescription>
-            <CardTitle className="mt-2">What is happening next</CardTitle>
+            <CardTitle className="mt-2">Upcoming</CardTitle>
           </div>
         </CardHeader>
         <div className="divide-y divide-border/70">
@@ -212,7 +209,6 @@ export default function CampaignCalendarPage() {
       <Card id="monthly-calendar" className="overflow-hidden p-0">
         <CardHeader className="border-b border-border/70 px-4 py-4 sm:px-5">
           <div>
-            <CardDescription>Monthly Calendar</CardDescription>
             <CardTitle className="mt-2">{monthLabel}</CardTitle>
             <p className="mt-2 text-sm text-muted-foreground">
               Scheduled content stays on the grid. Campaign context stays lightweight above it.
@@ -302,7 +298,7 @@ export default function CampaignCalendarPage() {
           ) : (
             <EmptyState
               title="Nothing scheduled in this month"
-              description="Schedule content and it will show here. The open days count above shows how much room is still available."
+              description="Schedule a post to add it to the calendar."
             />
           )}
         </div>

@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ListCard } from "@/components/dashboard/list-card";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { useActiveClient } from "@/lib/client-context";
 import { useIntegrations } from "@/lib/repositories/use-integrations";
 import { appAccents, useTheme } from "@/lib/theme-context";
@@ -317,16 +317,13 @@ export default function SettingsPage() {
   return (
     <div className="space-y-10">
       <PageHeader
-        eyebrow="Settings"
-        title="Manage the parts of the workspace that actually run"
-        description="Only live, trustworthy controls stay here: appearance, mobile navigation, website analytics, and Meta."
+        title="Settings"
       />
 
       <Card id="account-appearance">
         <CardHeader>
           <div>
-            <CardDescription>Account Appearance</CardDescription>
-            <CardTitle className="mt-3">Customize the workspace look and feel</CardTitle>
+            <CardTitle className="mt-3">Appearance</CardTitle>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
               Accent and theme both update the shared app variables, so navigation, cards, buttons, and reporting surfaces stay visually consistent everywhere.
             </p>
@@ -408,8 +405,7 @@ export default function SettingsPage() {
       <Card id="mobile-navigation">
         <CardHeader>
           <div>
-            <CardDescription>Mobile Navigation</CardDescription>
-            <CardTitle className="mt-3">Choose what appears at the bottom</CardTitle>
+            <CardTitle className="mt-3">Mobile navigation</CardTitle>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
               Pick up to {maxMobileNavItems} destinations for the mobile bottom bar. The order here becomes the order on your phone.
             </p>
@@ -521,8 +517,7 @@ export default function SettingsPage() {
           <CardHeader>
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div>
-                <CardDescription>Google Analytics</CardDescription>
-                <CardTitle className="mt-3">Website traffic connection</CardTitle>
+                <CardTitle className="mt-3">Google Analytics</CardTitle>
                 <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
                   Pull your website sessions, users, landing pages, and top traffic sources into the app so Performance can connect web activity back to campaigns.
                 </p>
@@ -722,8 +717,7 @@ export default function SettingsPage() {
         <Card id="meta-business-suite">
           <CardHeader>
             <div>
-              <CardDescription>Meta Business Suite</CardDescription>
-              <CardTitle className="mt-3">Facebook and Instagram connection</CardTitle>
+              <CardTitle className="mt-3">Facebook and Instagram</CardTitle>
               <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
                 Keep this section focused on what is truly connected, what is syncing, what data is available, and what is still missing.
               </p>
