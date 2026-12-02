@@ -186,12 +186,8 @@ function moveSection(
 
 export default function DashboardPage() {
   const { activeClient } = useActiveClient();
-  const [details, setDetails] = useState(false);
   if (activeClient.id !== "client-r40-lic") return <DetailedDashboard />;
-  return <>
-    {details ? <DetailedDashboard /> : <RestaurantOverview key={activeClient.id} client={activeClient} />}
-    <button className="my-5 px-2 text-sm underline" onClick={() => setDetails(!details)}>{details ? "Back to overview" : "Detailed dashboard"}</button>
-  </>;
+  return <RestaurantOverview key={activeClient.id} client={activeClient} />;
 }
 
 function DetailedDashboard() {
