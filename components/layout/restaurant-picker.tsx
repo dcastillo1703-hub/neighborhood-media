@@ -23,7 +23,9 @@ export function RestaurantPicker({ clients, onSelect, onSave }: {
     try {
       const db = getSupabaseBrowserClient();
       if (!db) throw new Error("Sign in to save restaurants.");
-      const table = db.from("clients");
+      // Match the client-table adapter used by the workspace services.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const table = (db as any).from("clients");
       const result = creating ? await table.insert({ id: client.id, workspace_id: "ws-neighborhood", name: client.name, segment: client.segment, location: client.location, status: client.status }).select("id").single()
         : await table.update({status: client.status}).eq("workspace_id","ws-neighborhood").eq("id",client.id).select("id").single();
       if (result.error) throw result.error;
