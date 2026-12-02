@@ -4,6 +4,7 @@ export type MobileNavItemKey =
   | "approvals"
   | "campaigns"
   | "calendar"
+  | "reporting"
   | "performance"
   | "web-analytics"
   | "operations"
@@ -24,6 +25,7 @@ export const defaultMobileNavItemKeys: MobileNavItemKey[] = [
   "home",
   "approvals",
   "campaigns",
+  "reporting",
   "settings"
 ];
 
@@ -52,10 +54,11 @@ export const mobileNavOptions: MobileNavOption[] = [
     label: "Calendar",
     description: "Upcoming work by date"
   },
+  { key: "reporting", href: "/revenue-modeling", label: "Reporting", description: "Daily cover growth estimates" },
   {
     key: "performance",
     href: "/performance",
-    label: "Growth",
+    label: "Performance",
     description: "Performance and ROI reads"
   },
   {
