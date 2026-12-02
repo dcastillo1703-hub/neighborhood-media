@@ -918,9 +918,12 @@ export default function DemoPage() {
                 </span>
               </div>
             </div>
-            <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-primary">
-              Back to app <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href="/demo/approvals" className="text-sm font-medium text-primary underline underline-offset-4">Try swipe approvals</Link>
+              <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-primary">
+                Back to app <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
