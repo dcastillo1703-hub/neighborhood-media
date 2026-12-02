@@ -25,8 +25,8 @@ export const defaultMobileNavItemKeys: MobileNavItemKey[] = [
   "home",
   "approvals",
   "campaigns",
-  "reporting",
-  "settings"
+  "calendar",
+  "reporting"
 ];
 
 export const mobileNavOptions: MobileNavOption[] = [
@@ -106,7 +106,16 @@ export function readMobileNavKeys(): MobileNavItemKey[] {
 
   try {
     const storedValue = window.localStorage.getItem(mobileNavStorageKey);
-    return normalizeMobileNavKeys(storedValue ? JSON.parse(storedValue) : null);
+    const keys = storedValue ? JSON.parse(storedValue) : null;
+    if (storedValue && !window.localStorage.getItem(mobileNavStorageKey + "-v2")) {
+      const previousDefault = ["home", "approvals", "campaigns", "reporting", "settings"];
+      if (JSON.stringify(keys) === JSON.stringify(previousDefault)) {
+        window.localStorage.setItem(mobileNavStorageKey, JSON.stringify(defaultMobileNavItemKeys));
+        window.localStorage.setItem(mobileNavStorageKey + "-v2", "1");
+        return defaultMobileNavItemKeys;
+      }
+    }
+    return normalizeMobileNavKeys(keys);
   } catch {
     return defaultMobileNavItemKeys;
   }
@@ -119,5 +128,6 @@ export function saveMobileNavKeys(keys: MobileNavItemKey[]) {
 
   const normalizedKeys = normalizeMobileNavKeys(keys);
   window.localStorage.setItem(mobileNavStorageKey, JSON.stringify(normalizedKeys));
+  window.localStorage.setItem(mobileNavStorageKey + "-v2", "1");
   window.dispatchEvent(new CustomEvent(mobileNavUpdatedEvent, { detail: normalizedKeys }));
 }
