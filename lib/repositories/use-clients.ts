@@ -8,6 +8,7 @@ import { Client } from "@/types";
 export function useClients() {
   const seed = useMemo(() => seededClients, []);
   const [clients, setClients] = useState<Client[]>(seed);
+  const [error, setError] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -33,7 +34,8 @@ export function useClients() {
         }
       } catch {
         if (active) {
-          setClients(seed);
+          setClients([]);
+          setError(true);
         }
       } finally {
         if (active) {
@@ -52,6 +54,7 @@ export function useClients() {
   return {
     clients,
     ready,
+    error,
     setClients
   };
 }
