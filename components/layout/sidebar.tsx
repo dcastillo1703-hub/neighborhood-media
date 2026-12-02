@@ -35,7 +35,7 @@ export const navigation: Array<{
 
 export function Sidebar() {
   const pathname = usePathname();
-  const { activeClient, clients } = useActiveClient();
+  const { clients } = useActiveClient();
 
   return (
     <aside className="sticky top-0 hidden h-screen w-[16rem] flex-col border-r border-[color:var(--surface-border-soft)] bg-[color:var(--surface-sidebar)] lg:flex">
@@ -43,16 +43,16 @@ export function Sidebar() {
         <div className="space-y-7">
           <div>
             <p className="px-3 text-[0.66rem] uppercase tracking-[0.26em] text-muted-foreground">
-              Meama OS
+              Neighborhood Media OS
             </p>
             <div className="mt-3 flex justify-center rounded-[1rem] border border-[color:var(--surface-border-soft)] bg-[color:var(--surface-soft)] px-3 py-4">
               <Image
-                alt={`${activeClient.name} logo`}
+                alt="Neighborhood Media logo"
                 className="h-auto w-auto max-w-[170px] object-contain"
-                height={72}
+                height={120}
                 priority
-                src="/meama-logo.PNG"
-                width={170}
+                src="/neighborhood-media-mark.svg"
+                width={120}
               />
             </div>
             <p className="mt-3 px-3 text-[0.68rem] uppercase tracking-[0.18em] text-muted-foreground">
