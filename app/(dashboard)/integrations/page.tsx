@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/dashboard/page-header";
 import { StatGrid } from "@/components/dashboard/stat-grid";
 import { MetricCard } from "@/components/metric-card";
 import { Button } from "@/components/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { DatePill } from "@/components/ui/date-pill";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -92,9 +92,7 @@ export default function IntegrationsPage() {
   return (
     <div className="space-y-10">
       <PageHeader
-        eyebrow="Integrations"
         title="Integrations"
-        description="Review provider readiness, credential setup state, and sync job behavior."
       />
 
       <StatGrid>
@@ -111,8 +109,7 @@ export default function IntegrationsPage() {
         <Card>
           <CardHeader>
             <div>
-              <CardDescription>Connection Setup</CardDescription>
-              <CardTitle className="mt-3">Provider readiness</CardTitle>
+              <CardTitle className="mt-3">Connections</CardTitle>
             </div>
           </CardHeader>
           <div className="space-y-3">
@@ -422,8 +419,7 @@ export default function IntegrationsPage() {
         <Card>
           <CardHeader>
             <div>
-              <CardDescription>Sync Architecture</CardDescription>
-              <CardTitle className="mt-3">Job controls</CardTitle>
+              <CardTitle className="mt-3">Sync jobs</CardTitle>
             </div>
           </CardHeader>
           <div className="space-y-3">
@@ -568,8 +564,7 @@ export default function IntegrationsPage() {
       <Card>
         <CardHeader>
           <div>
-            <CardDescription>Publishing Queue</CardDescription>
-            <CardTitle className="mt-3">Scheduled publish jobs</CardTitle>
+            <CardTitle className="mt-3">Scheduled publishing</CardTitle>
           </div>
         </CardHeader>
         <div className="space-y-3">
