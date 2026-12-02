@@ -6,7 +6,7 @@ import { useCallback, useMemo, useState } from "react";
 import { EmptyState } from "@/components/dashboard/empty-state";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Button } from "@/components/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { DatePill } from "@/components/ui/date-pill";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -805,9 +805,7 @@ export default function ContentPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Content"
-        title="Run content like campaign work"
-        description="Every item should show why it exists, where it is blocked, and what the next move is before it goes live."
+        title="Content"
       />
 
       {actionFeedback ? (
@@ -840,8 +838,7 @@ export default function ContentPage() {
         <Card id="content-planner" className="p-5">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <CardDescription>Plan content</CardDescription>
-              <CardTitle className="mt-2">Build the next campaign asset</CardTitle>
+              <CardTitle className="mt-2">Plan content</CardTitle>
             </div>
             <span className="rounded-full border border-border bg-background px-3 py-1 text-xs text-muted-foreground">
               Starts in planning
@@ -981,7 +978,6 @@ export default function ContentPage() {
             <CardHeader className="border-b border-border/70 px-4 py-4 sm:px-5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <CardDescription>Execution view</CardDescription>
                   <CardTitle className="mt-2">Content workflow</CardTitle>
                 </div>
                 <div className="inline-flex rounded-full border border-border bg-card/80 p-1">
