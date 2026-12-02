@@ -33,7 +33,7 @@ export const navigation: Array<{
 
 export function Sidebar() {
   const pathname = usePathname();
-  const { clients } = useActiveClient();
+  const { clients, activeClient } = useActiveClient();
 
   return (
     <aside className="sticky top-0 hidden h-screen w-[16rem] flex-col border-r border-[color:var(--surface-border-soft)] bg-[color:var(--surface-sidebar)] lg:flex">
@@ -71,7 +71,7 @@ export function Sidebar() {
                   className={cn(
                     "group flex items-center gap-3 rounded-[1.1rem] px-4 py-3 text-sm transition duration-200",
                     active
-                      ? "bg-[var(--app-accent-soft)] text-foreground"
+                      ? pathname === "/" && activeClient.id === "client-r40-lic" ? "bg-[#e0efe1] text-[#175d30]" : "bg-[var(--app-accent-soft)] text-foreground"
                       : "text-foreground/72 hover:bg-accent/20 hover:text-foreground"
                   )}
                   href={item.href}
