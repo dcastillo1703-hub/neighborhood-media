@@ -281,19 +281,19 @@ export default function CampaignsPage() {
         }
       />
 
-      <div className="-mx-3 -mt-3 min-h-[calc(100vh-4rem)] bg-[#202024] px-4 pb-28 pt-7 text-white sm:hidden">
+      <div className="-mx-3 -mt-3 min-h-[calc(100vh-4rem)] bg-background px-4 pb-28 pt-7 text-foreground sm:hidden">
         <div className="relative flex items-center justify-center">
           <p className="text-center text-xl font-semibold tracking-[-0.03em]">Projects</p>
-          <button className="absolute right-0 rounded-full bg-white/5 p-2 text-white/70" type="button" onClick={() => setCreateOpen(true)}>
+          <button className="absolute right-0 rounded-full bg-muted p-2 text-muted-foreground" type="button" onClick={() => setCreateOpen(true)}>
             <Plus className="h-5 w-5" />
           </button>
         </div>
-        <div className="mt-7 grid grid-cols-3 border-b border-white/12 text-center text-base font-semibold text-white/45">
+        <div className="mt-7 grid grid-cols-3 border-b border-border text-center text-base font-semibold text-muted-foreground">
           {(["Recents", "Starred", "Member of"] as const).map((tab) => (
             <button
               className={[
                 "pb-3 transition",
-                mobileProjectTab === tab ? "border-b-2 border-white text-white" : "text-white/45"
+                mobileProjectTab === tab ? "border-b-2 border-primary text-primary" : "text-muted-foreground"
               ].join(" ")}
               key={tab}
               type="button"
@@ -310,7 +310,7 @@ export default function CampaignsPage() {
                 <div className="absolute inset-y-0 right-0 flex items-center gap-2 pr-2">
                   <button
                     aria-label={`${starredCampaignIds.includes(overview.campaign.id) ? "Unstar" : "Star"} ${overview.campaign.name}`}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-foreground"
                     type="button"
                     onClick={() => toggleStarCampaign(overview.campaign.id)}
                   >
@@ -321,7 +321,7 @@ export default function CampaignsPage() {
                   </button>
                   <button
                     aria-label={`Delete ${overview.campaign.name}`}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f06b4f] text-white"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground"
                     type="button"
                     onClick={() => removeCampaign(overview.campaign.id, overview.campaign.name)}
                   >
@@ -330,7 +330,7 @@ export default function CampaignsPage() {
                 </div>
                 <motion.div
                   animate={{ x: revealedCampaignId === overview.campaign.id ? -104 : 0 }}
-                  className="relative z-10 rounded-2xl bg-[#202024] px-3 py-2"
+                  className="relative z-10 rounded-2xl bg-background px-3 py-2"
                   drag="x"
                   dragConstraints={{ left: -104, right: 0 }}
                   dragElastic={0.04}
@@ -354,30 +354,30 @@ export default function CampaignsPage() {
                       <LayoutList className="h-6 w-6" />
                     </span>
                     <div className="min-w-0 flex-1 text-left">
-                      <p className="truncate text-xl font-medium text-white">{overview.campaign.name}</p>
-                      <p className="mt-1 truncate text-sm text-white/45">{overview.campaign.objective}</p>
-                      <div className="mt-2 flex flex-wrap gap-2 text-xs text-white/52">
-                        <span className="rounded-full bg-white/[0.06] px-2.5 py-1">{overview.campaign.status}</span>
-                        <span className="rounded-full bg-white/[0.06] px-2.5 py-1">
+                      <p className="truncate text-xl font-medium text-foreground">{overview.campaign.name}</p>
+                      <p className="mt-1 truncate text-sm text-muted-foreground">{overview.campaign.objective}</p>
+                      <div className="mt-2 flex flex-wrap gap-2 text-xs text-muted-foreground">
+                        <span className="rounded-full bg-muted px-2.5 py-1">{overview.campaign.status}</span>
+                        <span className="rounded-full bg-muted px-2.5 py-1">
                           {overview.linkedPosts.length
                             ? `${overview.linkedPosts.length} posts`
                             : "No posts yet"}
                         </span>
-                        <span className="rounded-full bg-white/[0.06] px-2.5 py-1">
+                        <span className="rounded-full bg-muted px-2.5 py-1">
                           {currency(overview.attributedRevenue)}
                         </span>
                       </div>
                     </div>
                     {starredCampaignIds.includes(overview.campaign.id) ? (
-                      <Star className="h-4 w-4 shrink-0 text-white/55" fill="currentColor" />
+                      <Star className="h-4 w-4 shrink-0 text-muted-foreground" fill="currentColor" />
                     ) : null}
                   </Link>
                 </motion.div>
               </div>
             ))
           ) : (
-            <div className="rounded-[2rem] border border-white/12 p-6 text-white/65">
-              <p className="text-xl text-white">
+            <div className="rounded-[2rem] border border-border p-6 text-muted-foreground">
+              <p className="text-xl text-foreground">
                 {mobileProjectTab === "Starred" ? "No starred campaigns" : "No campaigns yet"}
               </p>
               <p className="mt-2 text-sm">
@@ -389,7 +389,7 @@ export default function CampaignsPage() {
           )}
         </div>
         <Button
-          className="fixed bottom-[6rem] right-4 z-40 h-[3.25rem] rounded-[1.25rem] bg-[#f06b4f] px-5 text-sm text-white shadow-[0_18px_50px_rgba(0,0,0,0.3)]"
+          className="fixed bottom-[6rem] right-4 z-40 h-[3.25rem] rounded-[1.25rem] bg-primary px-5 text-sm text-primary-foreground shadow-[0_18px_50px_rgba(0,0,0,0.3)]"
           onClick={() => setCreateOpen(true)}
         >
           <Plus className="mr-2 h-5 w-5" />
