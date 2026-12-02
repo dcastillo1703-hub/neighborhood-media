@@ -30,6 +30,19 @@ function MediaPreview({ asset }: { asset: Asset }) {
   const url = getMediaUrl(asset.url);
   const externalViewer = url && /^(?:https?:\/\/)(?:drive\.google\.com|docs\.google\.com|(?:www\.)?(?:instagram\.com|youtube\.com|tiktok\.com)|youtu\.be)\//i.test(url);
 
+  const driveFile = url?.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)(?:\/|$)/i);
+  if (url && driveFile && asset.assetType !== "Menu") {
+    const preview = new URL("https://drive.google.com/file/d/" + driveFile[1] + "/preview");
+    const resourceKey = new URL(url).searchParams.get("resourcekey");
+    if (resourceKey) preview.searchParams.set("resourcekey", resourceKey);
+    return (
+      <div className="flex h-full w-full flex-col">
+        <iframe src={preview.href} title={asset.name} allowFullScreen className="min-h-0 w-full flex-1 border-0" />
+        <a href={url} target="_blank" rel="noreferrer" className="bg-black/70 py-2 text-center text-sm underline">Open in Google Drive</a>
+      </div>
+    );
+  }
+
   if (!url || failed || externalViewer || asset.assetType === "Menu") {
     return (
       <div className="grid h-full place-content-center gap-2 px-10 text-center text-[#f1d7c5]">
