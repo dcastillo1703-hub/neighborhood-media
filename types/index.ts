@@ -4,7 +4,7 @@ export type Client = {
   name: string;
   segment: string;
   location: string;
-  status: "Active" | "Pipeline";
+  status: "Active" | "Pipeline" | "Archived";
 };
 
 export type Workspace = {
