@@ -6,6 +6,11 @@ import { useAuth } from "@/lib/auth-context";
 
 const formats = ["image/jpeg", "image/png", "image/webp", "video/mp4", "video/quicktime", "video/webm"];
 
+type ReviewRpc = {
+  rpc(name: "can_submit_review", args: {target: string}): PromiseLike<{data: boolean | null}>;
+  rpc(name: "submit_review_media", args: {target: string; upload_id: string; caption: string; filename: string}): PromiseLike<{error: {message: string} | null}>;
+};
+
 export function UploadReview({ clientId, clientName }: { clientId: string; clientName: string }) {
   const { user } = useAuth();
   const db = getSupabaseBrowserClient();
@@ -20,7 +25,7 @@ export function UploadReview({ clientId, clientName }: { clientId: string; clien
   const sending = useRef(false);
   useEffect(() => {
     let active = true;
-    if (user && db) void db.rpc("can_submit_review", { target: clientId }).then(({ data }) => {
+    if (user && db) void (db as unknown as ReviewRpc).rpc("can_submit_review", { target: clientId }).then(({ data }) => {
       if (active) setAllowed(data === true);
     });
     return () => { active = false; };
@@ -45,7 +50,7 @@ export function UploadReview({ clientId, clientName }: { clientId: string; clien
         uploaded.current = true;
       }
       setMessage("Sending for approval…");
-      const { error } = await db.rpc("submit_review_media", {target: clientId, upload_id: uploadId.current, caption, filename: file.name});
+      const { error } = await (db as unknown as ReviewRpc).rpc("submit_review_media", {target: clientId, upload_id: uploadId.current, caption, filename: file.name});
       if (error) throw error;
       window.location.reload();
     } catch (error) {
