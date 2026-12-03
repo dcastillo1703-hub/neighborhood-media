@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
-  Bell,
   BarChart3,
   Briefcase,
   CalendarDays,
@@ -28,7 +27,7 @@ import { cn } from "@/lib/utils";
 const mobileNavIcons = {
   home: Home,
   content: CheckCircle2,
-  approvals: Bell,
+  approvals: CheckCircle2,
   campaigns: Briefcase,
   calendar: CalendarDays,
   reporting: BarChart3,

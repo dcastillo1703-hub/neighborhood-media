@@ -39,7 +39,7 @@ export const mobileNavOptions: MobileNavOption[] = [
   {
     key: "approvals",
     href: "/approvals",
-    label: "Inbox",
+    label: "Approvals",
     description: "Approvals, reviews, and waiting items"
   },
   {
