@@ -1,5 +1,6 @@
 "use client";
 
+import { UploadReview } from "@/components/approvals/upload-review";
 import Link from "next/link";
 import { Check, Image as ImageIcon, Pause, Play, X } from "lucide-react";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
@@ -242,6 +243,7 @@ function ApprovalQueue({ clientId, clientName }: { clientId: string; clientName:
           </nav>
         </div>
 
+        <UploadReview clientId={clientId} clientName={clientName} />
         <header className="mb-6 mt-5 text-center">
           <h1 className="text-3xl font-semibold tracking-tight">{view === "review" ? "Content approvals" : "Review history"}</h1>
           {view === "review" && !loading && !error && <p className="mt-1 text-sm text-[#e9c9b7]" aria-live="polite">{pending.length} left to review</p>}

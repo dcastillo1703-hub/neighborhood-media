@@ -729,7 +729,10 @@ export type Database = {
       };
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      can_submit_review: { Args: { target: string }; Returns: boolean };
+      submit_review_media: { Args: { target: string; upload_id: string; caption: string; filename: string }; Returns: string };
+    };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };
