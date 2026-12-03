@@ -9,6 +9,25 @@ import type { Client } from "@/types";
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const rule = "border-t border-[#d5dbd3]";
 
+export function OverviewWelcome({ name }: { name: string }) {
+  return <>
+    <header className="relative -mx-5 -mt-7 isolate overflow-hidden rounded-t-xl bg-[#243250] px-5 pb-12 pt-6 text-white sm:-mx-9 sm:-mt-9 sm:px-9">
+      <video aria-hidden="true" autoPlay muted loop playsInline className="absolute inset-0 -z-20 h-full w-full object-cover motion-reduce:hidden" src="/overview-gradient.mp4" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/55" />
+      <p className="text-sm font-medium">{name}</p>
+      <h1 className="mt-5 text-4xl font-semibold tracking-tight">Hey there!</h1>
+      <p className="mt-1 text-sm">{new Intl.DateTimeFormat("en-US", {weekday: "long", month: "long", day: "numeric", timeZone: "America/New_York"}).format(new Date())}</p>
+    </header>
+    <section className="relative -mx-5 -mt-5 rounded-t-3xl bg-[#fafbf7] px-5 py-6 sm:-mx-9 sm:px-9">
+      <p className="mb-3 text-xs font-medium text-[#526257]">Sample data</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="rounded-2xl border bg-white p-5"><h2 className="font-semibold">Today looks like</h2><p className="mt-3"><strong className="text-4xl">42</strong> covers so far</p></div>
+        <div className="rounded-2xl border bg-white p-5"><h2 className="font-semibold">This week looks like</h2><p className="mt-3"><strong className="text-4xl">168</strong> of 250 covers</p><progress aria-label="Weekly cover goal" className="mt-3 h-2 w-full accent-[#287046]" value={168} max={250} /></div>
+      </div>
+    </section>
+  </>;
+}
+
 export function RestaurantOverview({ client }: { client: Client }) {
   const reporting = useWeeklyMetrics(client.id);
   const queue = useApprovalsApi(client.id);
@@ -19,10 +38,11 @@ export function RestaurantOverview({ client }: { client: Client }) {
   const recent = reports.slice(-6);
   const max = Math.max(1, ...recent.map(row => row.covers));
   return <article className="mx-auto max-w-5xl rounded-xl bg-[#fafbf7] px-5 py-7 font-sans text-[#19271e] sm:px-9 sm:py-9">
-    <header className="flex flex-wrap items-end justify-between gap-4 pb-6">
-      <div><p className="text-sm text-[#526257]">Overview</p><h1 className="mt-1 text-3xl font-semibold tracking-tight">{client.name}</h1></div>
+    <OverviewWelcome name={client.name} />
+    <div className="flex flex-wrap items-end justify-between gap-4 pb-4">
+      <h2 className="text-lg font-semibold">Reporting period</h2>
       {chosen && <select aria-label="Reporting period" className="max-w-full rounded-md border bg-white px-3 py-2 text-sm" value={chosen.id} onChange={e => setPeriodId(e.target.value)}>{reports.map(row => <option key={row.id} value={row.id}>{row.weekLabel}</option>)}</select>}
-    </header>
+    </div>
     <section className={rule + " grid grid-cols-2 items-end gap-5 py-7 sm:grid-cols-[2fr_1fr_1fr]"}>
       <div className="col-span-2 sm:col-span-1"><h2 className="text-sm font-medium">Covers</h2><strong className="mt-1 block text-6xl font-semibold tracking-tight tabular-nums sm:text-7xl">{chosen?.covers.toLocaleString() ?? "—"}</strong></div>
       <div><p className="text-sm">Net sales</p><strong className="text-2xl tabular-nums">{chosen?.netSales != null ? money.format(chosen.netSales) : "—"}</strong></div>

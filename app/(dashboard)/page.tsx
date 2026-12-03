@@ -24,7 +24,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/lib/auth-context";
-import { RestaurantOverview } from "@/components/dashboard/restaurant-overview";
+import { OverviewWelcome, RestaurantOverview } from "@/components/dashboard/restaurant-overview";
 import { useActiveClient } from "@/lib/client-context";
 import { calculateRevenueModel } from "@/lib/calculations";
 import { getCampaignOverview } from "@/lib/domain/campaigns";
@@ -187,7 +187,10 @@ function moveSection(
 export default function DashboardPage() {
   const { activeClient } = useActiveClient();
   const [details, setDetails] = useState(false);
-  if (activeClient.id !== "client-r40-lic") return <DetailedDashboard />;
+  if (activeClient.id !== "client-r40-lic") return <>
+    <div className="mx-auto max-w-5xl px-5 pt-7 text-[#19271e] sm:px-9 sm:pt-9"><OverviewWelcome name={activeClient.name} /></div>
+    <DetailedDashboard />
+  </>;
   return <>
     {details ? <DetailedDashboard /> : <RestaurantOverview key={activeClient.id} client={activeClient} />}
     <button className="my-5 px-2 text-sm underline" onClick={() => setDetails(!details)}>{details ? "Back to overview" : "Detailed dashboard"}</button>
