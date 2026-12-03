@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Bar, BarChart, CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 import { Brush, Tooltip } from "recharts";
@@ -28,10 +29,14 @@ import { currency, number } from "@/lib/utils";
 export default function ReportingPage() {
   const { activeClient } = useActiveClient();
   const { settings } = useClientSettings(activeClient.id);
-  const { metrics } = useWeeklyMetrics(activeClient.id);
+  const { metrics, ready, error } = useWeeklyMetrics(activeClient.id);
   const { campaigns } = useCampaigns(activeClient.id);
   const { analyticsSnapshots } = useAnalyticsSnapshots(activeClient.id);
 
+  const periods = metrics.filter(row => row.clientId === activeClient.id);
+  const [periodId, setPeriodId] = useState("");
+  const current = periods.find(row => row.id === periodId) ?? periods[periods.length - 1];
+  const previous = current && periods[periods.indexOf(current) - 1];
   const roiSummary = summarizeRoi(analyticsSnapshots);
   const channelContribution = summarizeChannelContribution(analyticsSnapshots);
   const periodComparison = summarizePeriodComparison(metrics, settings.averageCheck);
@@ -50,6 +55,17 @@ export default function ReportingPage() {
         description="Review attributed revenue, covers, tables, and campaign performance."
       />
 
+      <Card>
+        <CardHeader><div><CardDescription>{activeClient.name}</CardDescription><CardTitle>Actual results</CardTitle></div>
+          <Link href="/revenue-modeling" className="text-sm font-medium underline">Growth calculator</Link>
+        </CardHeader>
+        {error ? <p role="alert">{error}</p> : !ready ? <p>Loading reports…</p> : current ? <>
+          <select aria-label="Reporting period" className="rounded border p-2" value={current.id} onChange={e => setPeriodId(e.target.value)}>{periods.map(row => <option key={row.id} value={row.id}>{row.weekLabel}</option>)}</select>
+          <p className="mt-4 text-2xl font-semibold">{number(current.covers)} covers</p>
+          {current.netSales != null && <p>{currency(current.netSales)} net sales</p>}
+          {previous && <p className="mt-2 text-sm">{number(current.covers - previous.covers)} cover change versus {previous.weekLabel} ({number(previous.covers)} covers)</p>}
+        </> : <p>No weekly reports yet. <Link className="underline" href="/weekly-performance">Import a report</Link></p>}
+      </Card>
       <StatGrid>
         <MetricCard label="Attributed Revenue" value={currency(roiSummary.revenue)} detail="Current revenue tied back to linked analytics snapshots." />
         <MetricCard label="Attributed Covers" value={number(roiSummary.covers)} detail="Covers tied back to linked analytics snapshots." />

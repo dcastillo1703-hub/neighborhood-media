@@ -124,6 +124,7 @@ function getNextAction(tasks: DemoTask[], content: DemoContent[], approvals: Dem
 
 export default function DemoPage() {
   const [activeView, setActiveView] = useState<DemoView>("story");
+  const [campaignResults, setCampaignResults] = useState(false);
   const [selectedCampaignId, setSelectedCampaignId] = useState(demoWorkspace.campaigns[0]?.id ?? "");
   const [contentItems, setContentItems] = useState<DemoContent[]>(demoWorkspace.content);
   const [approvals, setApprovals] = useState<DemoApproval[]>(demoWorkspace.approvals);
@@ -623,8 +624,9 @@ export default function DemoPage() {
           </CardHeader>
           <p className="text-sm leading-6 text-muted-foreground">{nextAction.detail}</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <Button size="sm" onClick={() => setActiveView("story")}>Show full story</Button>
-            <Button size="sm" variant="outline" onClick={() => setActiveView("results")}>Open results</Button>
+            {nextAction.action === "Schedule" && readyToSchedule[0] && <Button size="sm" onClick={() => handleSchedule(readyToSchedule[0].id)}>Schedule {readyToSchedule[0].title}</Button>}
+            <Button size="sm" variant="outline" onClick={() => setActiveView("story")}>Show full story</Button>
+            <Button size="sm" variant="outline" onClick={() => { setCampaignResults(true); setActiveView("results"); }}>Open campaign results</Button>
           </div>
         </Card>
 
@@ -955,7 +957,7 @@ export default function DemoPage() {
                     : "text-foreground/70 hover:bg-primary/5 hover:text-foreground"
                 )}
                 type="button"
-                onClick={() => setActiveView(view.id)}
+                onClick={() => { setCampaignResults(false); setActiveView(view.id); }}
               >
                 <Icon className="h-4 w-4" />
                 {view.label}
@@ -967,7 +969,14 @@ export default function DemoPage() {
         {activeView === "story" ? storySection : null}
         {activeView === "campaigns" ? campaignSection : null}
         {activeView === "calendar" ? calendarSection : null}
-        {activeView === "results" ? resultsSection : null}
+        {activeView === "results" && (campaignResults ? <Card>
+          <CardDescription>Campaign results · Demo data</CardDescription>
+          <CardTitle className="mt-2">{selectedCampaign.name}</CardTitle>
+          <p className="my-3">{selectedCampaign.startDate} – {selectedCampaign.endDate}</p>
+          <p>Estimated campaign revenue: {currency(selectedCampaign.attributedRevenue)}</p>
+          <p>Estimated campaign covers: {number(selectedCampaign.attributedCovers)}</p>
+          <Button className="mt-4" onClick={() => setCampaignResults(false)}>All restaurant results</Button>
+        </Card> : resultsSection)}
       </main>
     </div>
   );

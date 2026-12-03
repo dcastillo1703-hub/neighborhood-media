@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { LayoutList, Plus, Star, Trash2, X } from "lucide-react";
 
@@ -171,8 +171,23 @@ export default function CampaignsPage() {
     setErrors({});
   };
 
+  useEffect(() => {
+    if (!createOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previous; };
+  }, [createOpen]);
+
+  function mergeChannels(current: string[], input: string) {
+    const merged = [...current];
+    for (const channel of input.split(",").map(value => value.trim()).filter(Boolean)) {
+      if (!merged.some(value => value.toLowerCase() === channel.toLowerCase())) merged.push(channel);
+    }
+    return merged;
+  }
+
   const saveCampaign = async () => {
-    const result = validateCampaign(draft);
+    const result = validateCampaign({ ...draft, channels: mergeChannels(draft.channels, channelDraft) });
     if (!result.success) {
       setErrors(result.errors);
       return;
@@ -220,9 +235,7 @@ export default function CampaignsPage() {
 
     setDraft((current) => ({
       ...current,
-      channels: current.channels.includes(trimmedChannel)
-        ? current.channels
-        : [...current.channels, trimmedChannel]
+      channels: mergeChannels(current.channels, trimmedChannel)
     }));
     setChannelDraft("");
     setErrors((current) => {
@@ -398,14 +411,12 @@ export default function CampaignsPage() {
       </div>
 
       {createOpen ? (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-foreground/20 px-3 py-4 backdrop-blur-sm sm:px-4 sm:py-10">
-          <Card id="new-campaign" className="max-h-[calc(100vh-2rem)] w-full max-w-3xl overflow-y-auto rounded-[1.25rem] p-4 sm:max-h-none sm:rounded-[1.5rem] sm:p-6">
+        <div className="fixed inset-0 z-[70] flex justify-center bg-black/40 sm:items-center sm:p-5">
+          <Card id="new-campaign" role="dialog" aria-modal="true" aria-label="New campaign" className="flex h-[100dvh] w-full max-w-2xl flex-col rounded-none bg-card p-4 sm:h-auto sm:max-h-[90dvh] sm:rounded-2xl">
             <CardHeader className="px-0 pt-0 sm:px-0">
               <div>
                 <CardTitle className="mt-3">New campaign</CardTitle>
-                <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
-                  Name the campaign, choose the work style, and open the workspace. Add content after that.
-                </p>
+
               </div>
               <button
                 aria-label="Close create campaign"
@@ -416,21 +427,7 @@ export default function CampaignsPage() {
                 <X className="h-4 w-4" />
               </button>
             </CardHeader>
-            <div className="grid gap-4">
-              <div className="grid gap-3 rounded-[1.15rem] border border-border/70 bg-muted/30 p-3 text-sm text-muted-foreground sm:grid-cols-3">
-                <div>
-                  <p className="font-medium text-foreground">1. Create shell</p>
-                  <p className="mt-1">Keep the setup light.</p>
-                </div>
-                <div>
-                  <p className="font-medium text-foreground">2. Add tasks</p>
-                  <p className="mt-1">Content, meetings, or ops work.</p>
-                </div>
-                <div>
-                  <p className="font-medium text-foreground">3. Track ROI</p>
-                  <p className="mt-1">Connect effort to covers and revenue.</p>
-                </div>
-              </div>
+            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-1 pb-4 sm:flex-auto">
               <div>
                 <Label>Campaign Name</Label>
                 <Input
@@ -474,31 +471,11 @@ export default function CampaignsPage() {
                 </div>
               </div>
               <div>
-                <Label>Status</Label>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {statusOptions.map((status) => {
-                    const selected = draft.status === status;
-
-                    return (
-                      <button
-                        key={status}
-                        className={[
-                          "rounded-full border px-4 py-2 text-sm transition",
-                          selected
-                            ? "border-primary/45 bg-primary/10 text-foreground"
-                            : "border-border bg-card/70 text-muted-foreground hover:border-primary/25 hover:text-foreground"
-                        ].join(" ")}
-                        type="button"
-                        onClick={() => setDraft((current) => ({ ...current, status }))}
-                      >
-                        {status}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-              <div>
                 <Label>Channels</Label>
+                <div className="mt-2 flex flex-wrap gap-2">{["Instagram", "TikTok", "Email"].map(channel => {
+                  const selected = draft.channels.find(value => value.toLowerCase() === channel.toLowerCase());
+                  return <Button key={channel} type="button" size="sm" aria-pressed={Boolean(selected)} variant={selected ? "default" : "outline"} onClick={() => selected ? removeChannel(selected) : setDraft(current => ({ ...current, channels: mergeChannels(current.channels, channel) }))}>{channel}</Button>;
+                })}</div>
                 <div className="mt-2 rounded-3xl border border-border bg-card/70 p-4">
                   <div className="flex flex-col gap-3 md:flex-row">
                     <Input
@@ -537,6 +514,31 @@ export default function CampaignsPage() {
                 </div>
                 {errors.channels ? <p className="mt-2 text-xs text-primary">{errors.channels}</p> : null}
               </div>
+              <details className="space-y-4"><summary className="cursor-pointer font-medium">More options</summary>
+              <div>
+                <Label>Status</Label>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {statusOptions.map((status) => {
+                    const selected = draft.status === status;
+
+                    return (
+                      <button
+                        key={status}
+                        className={[
+                          "rounded-full border px-4 py-2 text-sm transition",
+                          selected
+                            ? "border-primary/45 bg-primary/10 text-foreground"
+                            : "border-border bg-card/70 text-muted-foreground hover:border-primary/25 hover:text-foreground"
+                        ].join(" ")}
+                        type="button"
+                        onClick={() => setDraft((current) => ({ ...current, status }))}
+                      >
+                        {status}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
               <div>
                 <Label>Default Workspace View</Label>
                 <div className="mt-2 grid gap-3 sm:grid-cols-2">
@@ -570,8 +572,10 @@ export default function CampaignsPage() {
                   onChange={(event) => setDraft((current) => ({ ...current, notes: event.target.value }))}
                 />
               </div>
+              </details>
+            </div>
               {errors.form ? <p className="text-xs text-primary">{errors.form}</p> : null}
-              <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <div className="flex shrink-0 justify-end gap-3 border-t pt-3 pb-[env(safe-area-inset-bottom)]">
                 <Button variant="outline" onClick={closeCreate}>
                   Cancel
                 </Button>
@@ -579,7 +583,6 @@ export default function CampaignsPage() {
                   {saving ? "Creating..." : "Create Campaign"}
                 </Button>
               </div>
-            </div>
           </Card>
         </div>
       ) : null}

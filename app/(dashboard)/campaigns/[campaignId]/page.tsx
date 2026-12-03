@@ -859,7 +859,7 @@ export default function CampaignDetailPage() {
           actionLabel: "Review now",
           onClick: () => setActiveView("list")
         }
-      : scheduleGaps.length >= 3
+      : scheduleGaps.length >= 3 && !unscheduledReadyCount
         ? {
             label: "Close scheduling gaps",
             detail: nextScheduledPost
@@ -879,7 +879,7 @@ export default function CampaignDetailPage() {
             impact: "Scheduling it creates the next live post and clears ready work from the queue.",
             timeContext: "Next 2 days",
             actionLabel: "Schedule now",
-            onClick: () => setActiveView("calendar")
+            onClick: () => setSelectedItemState({ type: "post", id: readyToSchedulePosts[0].id })
           }
         : missingContentCount
         ? {
@@ -919,7 +919,7 @@ export default function CampaignDetailPage() {
                   timeContext: "This week",
                   actionLabel: "Add next step",
                   onClick: () => setActiveView("overview")
-                }), [blockedTaskCount, campaignTasks.length, hasMeaningfulResults, linkedPosts.length, missingContentCount, nextScheduledPost, overdueTaskCount, pendingReviews, scheduleGaps.length, setActiveView, setAddTaskOpen, unscheduledReadyCount, websiteReady]);
+                }), [blockedTaskCount, campaignTasks.length, hasMeaningfulResults, linkedPosts.length, missingContentCount, nextScheduledPost, overdueTaskCount, pendingReviews, scheduleGaps.length, setActiveView, setAddTaskOpen, setSelectedItemState, readyToSchedulePosts, unscheduledReadyCount, websiteReady]);
   const mobileNextActionLabel =
     nextAction.actionLabel.length > 14 ? "Do next" : nextAction.actionLabel;
   const scrollToSection = useCallback((elementId: string) => {

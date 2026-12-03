@@ -54,7 +54,7 @@ export const mobileNavOptions: MobileNavOption[] = [
     label: "Calendar",
     description: "Upcoming work by date"
   },
-  { key: "reporting", href: "/revenue-modeling", label: "Reporting", description: "Daily cover growth estimates" },
+  { key: "reporting", href: "/reporting", label: "Reporting", description: "Restaurant results and growth estimates" },
   {
     key: "performance",
     href: "/performance",
